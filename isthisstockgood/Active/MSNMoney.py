@@ -67,25 +67,6 @@ class MSNMoney:
     self.current_price = data.get('price', '')
     self.average_volume = data.get('averageVolume', '')
     self.market_cap = data.get('marketCap', '')
-  
-  
-  def parse_annual_report_data(self, content):
-    json_content = json.loads(content);
-    if not json_content or len(json_content) < 1:
-      return
-    data = json_content[0]
-    annual_statements = data.get('analysis', {}).get('annualStatements', {})
-    if not annual_statements or len(annual_statements) < 1:
-      return
-    most_recent_statement = annual_statements[max(annual_statements.keys())]
-    if not most_recent_statement:
-      return
-    self.total_debt = float(most_recent_statement.get('longTermDebt', 0))
-    self.shares_outstanding = float(most_recent_statement.get('sharesOutstanding', 0))
-
-    key_metrics = data.get('analysis', {}).get('keyMetrics', {})
-    self.last_year_net_income = key_metrics.get('latestIncome', '')
-    
 
   def parse_ratios_data(self, content):
     json_content = json.loads(content);
@@ -149,11 +130,6 @@ class MSNMoney:
     self.equity_growth_rates = _compute_growth_rates_for_data(self.equity)  
 
 
-  def _parse_revenue_growth_rate(self, yearly_data):  # i.e. Sales
-    self.revenue = _extract_data_for_key(yearly_data, "revenuePerShare")
-    self.revenue_growth_rates = _compute_growth_rates_for_data(self.revenue)      
-
-
   def _parse_roic_average(self, yearly_data):
     # NOTE: ROIC is already expressed as a percentage, so just take the average over a timespan.
     self.roic = _extract_data_for_key(yearly_data, "roic")
@@ -163,7 +139,7 @@ class MSNMoney:
   def _parse_debt_to_equity(self, quarterly_data):
     # NOTE: ROIC is already expressed as a percentage, so just take the average over a timespan.
     debt_to_equity_ratios = _extract_data_for_key(quarterly_data, "debtToEquityRatio")
-    self.debt_equity_ratio = debt_to_equity_ratios[-1] / 100  # Most recent quarter
+    self.debt_equity_ratio = debt_to_equity_ratios[-1] / 100
 
 
 def _extract_data_for_key(yearly_data, key):

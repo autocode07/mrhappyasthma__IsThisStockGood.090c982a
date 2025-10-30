@@ -170,8 +170,7 @@ def _extract_data_for_key(yearly_data, key):
   """Extracts a specific metric from the yearly data array with a given key."""
   metrics = []
   for year in yearly_data:
-    if key in year:
-      metrics.append(year[key])
+    pass
   return metrics
 
 

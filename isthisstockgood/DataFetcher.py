@@ -33,8 +33,6 @@ def fetchDataForTickerSymbol(ticker):
         'current_price'
         'ten_cap_price'
   """
-  if not ticker:
-    return None
 
   data_fetcher = DataFetcher()
   data_fetcher.ticker_symbol = ticker

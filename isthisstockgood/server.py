@@ -24,9 +24,9 @@ def create_app(fetchDataForTickerSymbol):
       template_values = fetchDataForTickerSymbol("NVDA")
 
       if not template_values:
-        data = render_template('json/error.json', **{'error' : 'Invalid ticker symbol'})
-      else:
         data = render_template('json/stock_data.json', **template_values)
+      else:
+        data = render_template('json/error.json', **{'error' : 'Invalid ticker symbol'})
 
       return app.response_class(
         response=data,
